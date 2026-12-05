@@ -83,8 +83,8 @@ jobs:
       - name: Update image tag
         run: |
           cd manifests/overlays/prod
-          kustomize edit set image 453914763331.dkr.ecr.us-east-1.amazonaws.com/sample-app=453914763331.dkr.ecr.ap-south-1.amazonaws.com/sample-app:${{ needs.build-and-push.outputs.image_tag }}
 
+          kustomize edit set image 453914763331.dkr.ecr.ap-south-1.amazonaws.com/sample-app/sample-app=453914763331.dkr.ecr.ap-south-1.amazonaws.com/sample-app:${{ needs.build-and-push.outputs.image_tag }}
       - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
